@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Twilight Tour - 3D browser kart racing",
   "scripts": {
-    "test": "node checks/test.mjs",
+    "test": "node checks/tilt.mjs && node checks/test.mjs",
     "build": "node build.mjs",
     "start": "node serve.mjs"
   },

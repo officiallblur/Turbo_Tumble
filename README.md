@@ -18,6 +18,12 @@ Choose **Start Race** or press **Enter**. Select the controller icon to review t
 
 Touch controls appear on touch screens. Landscape provides the widest view of the course.
 
+### Tilt steering on phones
+
+Open the [HTTPS game](https://turbotumble.vercel.app/) on your phone. Hold the phone comfortably with the screen level from left to right. Tap **Tilt off** on the grid or in the pause menu and allow motion access if prompted. Once **Tilt on** appears, hold **Gas** and lower the left or right edge to steer. Larger tilts produce sharper turns.
+
+Tap **Center** near the steering arrows to set a new resting angle. Rotating the screen also resets the center. The arrows still work with tilt enabled. To switch back, tap **Tilt on** in the pause menu. Tilt stays enabled for the current page session only.
+
 Start accelerating just after the third red light to launch with a boost. Drift by holding Shift while steering. Release when the meter turns orange, or tap X while holding the slide to chain up to three boosts. Hop three times to remove TNT. The green strips launch turbo boosts. Wooden fruit crates increase speed and improve item effects at ten fruit.
 
 ## Scope
@@ -30,7 +36,8 @@ The finished HTML needs no server. For source changes, install dependencies with
 
 Vercel runs `npm run build` and serves the generated `public/` directory. Its `index.html` contains the same self-contained game as the offline copy at the project root.
 
-- `npm test` checks the circuit and race simulation, including three full races.
+- `npm test` checks tilt steering, the circuit and the race simulation, including three full races.
+- `node checks/mobile.mjs` exercises the touch UI and simulated motion events in Edge.
 - `node checks/look.mjs` exercises the built page in a headless installation of Edge.
 - `node checks/scenes.mjs -1 300 510 896 1300 1900` renders selected views for visual inspection. The test harness is separate from the standalone game.
 

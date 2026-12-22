@@ -6,6 +6,7 @@ import {Race} from './race.js'
 import {hud,format} from './hud.js'
 import {createEffects} from './effects.js'
 import {Mixer} from './sound.js'
+import {createTilt} from './tilt.js'
 import {path,curveAhead,L,clamp,gap,damp,mix,delta} from './track.js'
 import preview from '../assets/flyby.mp4'
 const $=id=>document.getElementById(id)
@@ -24,6 +25,28 @@ scene.traverse(m=>{
  m.castShadow=m.geometry.type!=='PlaneGeometry'&&(!m.material.map||m.material.vertexColors===false)
 })
 let race,time=0,mode='menu',previous='',touch=matchMedia('(pointer:coarse)').matches
+const tiltButtons=document.querySelectorAll('[data-tilt]')
+let statusTimer
+const tilt=createTilt((state,message)=>{
+ for(const button of tiltButtons){
+  button.setAttribute('aria-pressed',String(state==='on'))
+  button.disabled=state==='waiting'
+  button.querySelector('span').textContent=state==='waiting'?'Hold still':state==='on'?'Tilt on':'Tilt off'
+ }
+ $('centerTilt').hidden=state!=='on'
+ $('tiltStatus').textContent=message
+ $('tiltStatus').hidden=!message
+ clearTimeout(statusTimer)
+ statusTimer=setTimeout(()=>{$('tiltStatus').hidden=true},3200)
+})
+function showTiltControls(){
+ for(const button of tiltButtons)button.hidden=false
+ $('tiltGuide').hidden=false
+ $('padGuide').hidden=true
+}
+for(const button of tiltButtons)button.onclick=tilt.toggle
+$('centerTilt').onclick=tilt.recenter
+if(touch||navigator.maxTouchPoints>0)showTiltControls()
 let held=new Set(),tapped=new Set(),padWas=[],accumulator=0
 let yaw=0,pitch=0,roll=0,pull=0,shake=0,lastTime=performance.now(),ending=0,quality=1
 const step=1/90
@@ -139,7 +162,7 @@ window.addEventListener('blur',()=>{clearInput();pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();pause();sound.suspend(true);movie.pause()}else if(mode==='film')movie.play().catch(skip);else if(mode==='results')sound.suspend(false)})
 window.addEventListener('resize',resize)
 window.addEventListener('pointerdown',e=>{
- if(e.pointerType==='touch'&&!touch){touch=true;if(mode==='race')$('controls').hidden=false}
+ if(e.pointerType==='touch'&&!touch){touch=true;showTiltControls();if(mode==='race')$('controls').hidden=false}
 })
 for(let b of document.querySelectorAll('[data-key]')){
  b.onpointerdown=e=>{
@@ -166,6 +189,8 @@ function inputs(){
   rear:held.has('KeyC')||down(3)
  }
  if(Math.abs(analog)>.14)keys.turn=analog
+ if(!keys.turn)keys.turn=tilt.turn
+ if(mode==='race'&&touch&&!$('centerTilt').hidden)$('centerTilt').style.setProperty('--lean',Math.round(tilt.turn*36)+'deg')
  padWas=pad?.buttons.map(b=>b.pressed)||[]
  return keys
 }

@@ -11,6 +11,7 @@
  <symbol id="enlarge" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
  <symbol id="reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
  <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-.3 4-4 1l-2-2H8l-2 2q-4 3-4-1l1-6q1-5 4-5Z"/><path d="M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></symbol>
+ <symbol id="tiltIcon" viewBox="0 0 28 28"><g transform="rotate(-19 14 14)"><rect x="8" y="4" width="12" height="20" rx="2.5"/><path d="M13 21h2"/></g><path d="m4 10-3 4 3 4m20-8 3 4-3 4" stroke-width="1.8"/></symbol>
  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="5"/></symbol>
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
  <symbol id="chevron" viewBox="0 0 38 32"><path d="M1 1h10l11 15L11 31H1l11-15zm15 0h10l11 15-11 15H16l11-15z" fill="currentColor" stroke="none"/></symbol>
@@ -21,6 +22,7 @@
 <div id="shade"></div><canvas id="hud"></canvas>
 <div id="home">
  <header id="tools">
+  <button class="icon tilt" data-tilt aria-label="Tilt steering" aria-pressed="false" hidden><svg><use href="#tiltIcon"/></svg><span>Tilt off</span></button>
   <button id="help" class="icon" aria-label="Controls" title="Controls"><svg><use href="#gamepad"/></svg></button>
   <button id="volume" class="icon" aria-label="Mute" title="Mute"><svg><use href="#soundIcon"/></svg></button>
   <button id="fullscreen" class="icon" aria-label="Full screen" title="Full screen"><svg><use href="#enlarge"/></svg></button>
@@ -34,7 +36,10 @@
 </div>
 <button class="icon" id="pause" aria-label="Pause" title="Pause (Esc)" hidden><svg><use href="#pauseIcon"/></svg></button>
 <div id="controls" hidden>
- <div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div>
+ <div id="steering">
+  <button id="centerTilt" aria-label="Center tilt steering" hidden><svg><use href="#tiltIcon"/></svg>Center</button>
+  <button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowRight" aria-label="Steer right">▶</button>
+ </div>
  <div><button data-key="Space">Item</button><button data-key="ShiftLeft">Drift</button><button data-key="ArrowDown">Brake</button><button data-key="ArrowUp">Gas</button></div>
 </div>
 <div id="overlay" hidden>
@@ -52,14 +57,17 @@
   </div>
   <p>Hold Shift while turning. Release it when the meter turns orange, or tap X up to three times during a slide. Hop three times to shake off TNT.</p>
   <p id="padGuide">Gamepad · RT for gas, LT to brake, A to drift, X for items and B to chain a boost.</p>
+  <p id="tiltGuide" hidden>Tap Tilt on the grid or in Pause. Hold Gas and lower the left or right edge to steer. Tap Center while holding the phone straight to recalibrate.</p>
  </section>
  <section id="pausePanel" class="panel" hidden>
   <h2>Paused</h2>
   <button class="action" id="resume">Resume<svg><use href="#chevron"/></svg></button>
   <button id="restart">Restart race</button><button id="instructions">Controls</button>
+  <button class="tilt" data-tilt aria-label="Tilt steering" aria-pressed="false" hidden><svg><use href="#tiltIcon"/></svg><span>Tilt off</span></button>
   <button id="soundToggle">Sound on</button><button id="quit">Back to grid</button>
  </section>
 </div>
+<div id="tiltStatus" role="status" hidden></div>
 <section id="results" hidden>
  <h2>Race results</h2><div id="times"></div><ol id="rankings"></ol>
  <div class="row"><button id="back">Back to grid</button><button class="action" id="again">Race again<svg><use href="#chevron"/></svg></button></div>

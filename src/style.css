@@ -15,6 +15,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-lin
 .icon{--size:clamp(38px,3.75*var(--u),70px);width:var(--size);height:var(--size);font-size:calc(.54*var(--size));background:linear-gradient(#21397de8,#041342ee);border:2px solid #95c8ff;border-radius:50%;box-shadow:inset 0 2px #fff3,0 3px #030d26,0 3px 9px #060b30aa}
 .icon:hover{border-color:white;background-color:#1881ef}
 #help svg{width:1.18em;height:1.18em}
+.tilt{gap:.32em}
+#tools .tilt{width:auto;padding:0 .74em;border-radius:2em;font:normal calc(.44*var(--size)) bangers;letter-spacing:.025em}
+.tilt svg{width:1.32em;height:1.32em}
+.tilt[aria-pressed=true]{color:#ffdf31}
+#tools .tilt[aria-pressed=true]{background:linear-gradient(#ffeb57,#ffad0e);color:#111634;border-color:#fffaad}
+#tiltStatus{position:absolute;top:18%;left:50%;transform:translateX(-50%);width:max-content;max-width:82%;text-align:center;pointer-events:none;background:#03183bf2;padding:.65em 1em;border:1.5px solid #87dcff;border-radius:.8em;box-shadow:0 3px #020c29;font-size:clamp(14px,2.1vmin,21px)}
 #home{background:linear-gradient(transparent 69%,#060d350c 75%,#0410349c 101%)}
 #course{position:absolute;left:4.5%;bottom:6.5%;transform:rotate(-3deg);isolation:isolate;font-size:calc(1.62*var(--u));font-family:bangers,Impact,sans-serif;text-transform:uppercase;letter-spacing:.045em}
 #course:before,#course:after{pointer-events:none;content:'';position:absolute;z-index:-1;transform:skewX(-17deg);left:-30%;right:-16%;top:18%;bottom:-10%;background:linear-gradient(172deg,#00caff 6%,#086dd8 48%,#033682 90%);border-block:calc(.2*var(--u)) solid #6deaff;box-shadow:0 .21em 0 #031436,0 .4em .5em #09132c67}
@@ -39,6 +45,12 @@ h1{font:normal 3.58em/1 bangers,Impact,sans-serif;letter-spacing:.017em;margin:.
 #controls button{background:#0a20569c;box-shadow:0 3px #06102b;border:2px solid #efffffbd;border-radius:50%;font:normal 2.5vmax bangers;min-width:46px;min-height:46px;width:8.7vmax;height:8.7vmax;text-shadow:1px 2px #081433;touch-action:none}
 #controls button:last-child[data-key=ArrowUp]{background:#ec9b00cb;width:10.5vmax;height:10.5vmax}
 #controls button.down{background:#10bfff;scale:.91}
+#steering{position:relative}
+#controls #centerTilt{position:absolute;bottom:calc(100% + 1.5vmin);left:50%;transform:translateX(-50%);width:auto;min-height:34px;height:5.2vmax;border-radius:2em;gap:.4em;padding:0 .85em;color:#ffdf31;border-color:#ffdf31;background:#071c4be8;font-size:clamp(14px,2vmax,21px);letter-spacing:.04em}
+#centerTilt svg{width:1.32em;height:1.32em;transform:rotate(calc(19deg + var(--lean,0deg)))}
+@media(orientation:landscape) and (min-width:480px){
+ #controls #centerTilt{position:static;order:1;transform:none;align-self:center}
+}
 #overlay,#loading{display:grid;place-items:center;background:#040d3896;backdrop-filter:blur(7px)}
 #loading{background:radial-gradient(ellipse at 50% 20%,#1c6ab0,#030f44);align-content:center;font-size:24px}
 h2{font:normal min(8vh,10vw) bangers;text-shadow:2px 4px #020e30;letter-spacing:.03em;text-align:center;margin-bottom:.27em;color:#ffe035}
@@ -50,6 +62,7 @@ kbd{font:normal .79em lilita-one,Arial;background:#fff;color:#051a44;border-radi
 p{line-height:1.22;font-size:.77em;color:#cce9ff;margin-top:1em}
 #pausePanel{display:grid;gap:.51em;justify-items:center;width:min(87vw,57vh);padding-block:5vh;font:normal min(4.3vh,6.3vw) bangers;letter-spacing:.03em}
 #pausePanel .action{font-size:1.3em;margin-bottom:.34em}
+#pausePanel:has(.tilt:not([hidden])){gap:.4em;padding-block:3vh}
 #pausePanel button:not(.action):hover,#back:hover{color:var(--gold)}
 #results{position:absolute;right:0;top:0;width:min(100vw,76vh);height:100%;background:linear-gradient(148deg,#034397e0,#047bccfa 62%,#064699);border-left:3px solid #5bcfff;box-shadow:-24px 0 #05146630;padding:5.4vh 3.3vw;font-size:min(3.1vh,4.2vw);display:flex;flex-direction:column;justify-content:center}
 #times{text-align:center;margin-bottom:1em;font-size:.82em}
@@ -69,6 +82,7 @@ p{line-height:1.22;font-size:.77em;color:#cce9ff;margin-top:1em}
  #controls{bottom:8%}
  #controls button{width:13.6vw;height:13.6vw;font-size:4vw}
  #controls button:last-child[data-key=ArrowUp]{width:15vw;height:15vw}
+ #controls #centerTilt{font-size:4vw;bottom:calc(100% + 2vw)}
  #tools{top:2.2%;right:5%}
  #results{padding:5vw}
 }
