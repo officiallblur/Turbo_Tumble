@@ -16,7 +16,11 @@ Choose **Start Race** or press **Enter**. Select the controller icon to review t
 | Pause or resume | Esc or P | Start |
 | Toggle audio | M | Pause menu |
 
-Touch controls appear on touch screens. Landscape provides the widest view of the course.
+### Landscape on phones
+
+The game opens in landscape on phones. Hold your phone sideways. If your browser stays in portrait, the game turns the picture and touch controls together. Tap **Flip** on the grid or **Flip screen** in the pause menu to switch sides in this mode.
+
+The first **Start Race** tap requests fullscreen on phones that support fullscreen orientation lock. If the phone rotates the browser itself, the game follows it automatically.
 
 ### Tilt steering on phones
 
@@ -37,7 +41,7 @@ The finished HTML needs no server. For source changes, install dependencies with
 Vercel runs `npm run build` and serves the generated `public/` directory. Its `index.html` contains the same self-contained game as the offline copy at the project root.
 
 - `npm test` checks tilt steering, the circuit and the race simulation, including three full races.
-- `node checks/mobile.mjs` exercises the touch UI and simulated motion events in Edge.
+- `node checks/mobile.mjs` exercises touch controls, both landscape directions and simulated motion events in Edge.
 - `node checks/look.mjs` exercises the built page in a headless installation of Edge.
 - `node checks/scenes.mjs -1 300 510 896 1300 1900` renders selected views for visual inspection. The test harness is separate from the standalone game.
 

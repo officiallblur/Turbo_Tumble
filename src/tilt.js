@@ -16,9 +16,9 @@ export function steeringAmount(offset) {
   return Math.sign(offset) * Math.min(1, (Math.abs(offset) - deadZone) / (fullTurn - deadZone))
 }
 
-export function createTilt(onChange, device = window) {
+export function createTilt(onChange, device = window, viewRotation = () => 0) {
   const orientation = device.screen?.orientation
-  const screenAngle = () => orientation?.angle ?? device.orientation ?? 0
+  const screenAngle = () => (orientation?.angle ?? device.orientation ?? 0) + viewRotation()
   let state = 'off', center = null, reading = null, turn = 0
   let angle = screenAngle(), timeout, settle
 

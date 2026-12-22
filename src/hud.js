@@ -30,7 +30,7 @@ export function hud(canvas){
  let notice='',expiry=0,hue='#fff'
  function resize(){
   const ratio=Math.min(devicePixelRatio,1.7)
-  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio
+  canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio
   scale=Math.min(canvas.width/995,canvas.height/720)
   w=canvas.width/scale;h=canvas.height/scale
  }

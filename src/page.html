@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#051646"><title>Twilight Tour • Turbo Tumble</title>
 <style>/* styles */</style>
 </head><body>
+<main id="stage">
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
@@ -12,6 +13,7 @@
  <symbol id="reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
  <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-.3 4-4 1l-2-2H8l-2 2q-4 3-4-1l1-6q1-5 4-5Z"/><path d="M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></symbol>
  <symbol id="tiltIcon" viewBox="0 0 28 28"><g transform="rotate(-19 14 14)"><rect x="8" y="4" width="12" height="20" rx="2.5"/><path d="M13 21h2"/></g><path d="m4 10-3 4 3 4m20-8 3 4-3 4" stroke-width="1.8"/></symbol>
+ <symbol id="flipIcon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></symbol>
  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="5"/></symbol>
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
  <symbol id="chevron" viewBox="0 0 38 32"><path d="M1 1h10l11 15L11 31H1l11-15zm15 0h10l11 15-11 15H16l11-15z" fill="currentColor" stroke="none"/></symbol>
@@ -22,6 +24,7 @@
 <div id="shade"></div><canvas id="hud"></canvas>
 <div id="home">
  <header id="tools">
+  <button class="icon flip" data-flip aria-label="Flip screen" hidden><svg><use href="#flipIcon"/></svg>Flip</button>
   <button class="icon tilt" data-tilt aria-label="Tilt steering" aria-pressed="false" hidden><svg><use href="#tiltIcon"/></svg><span>Tilt off</span></button>
   <button id="help" class="icon" aria-label="Controls" title="Controls"><svg><use href="#gamepad"/></svg></button>
   <button id="volume" class="icon" aria-label="Mute" title="Mute"><svg><use href="#soundIcon"/></svg></button>
@@ -63,6 +66,7 @@
   <h2>Paused</h2>
   <button class="action" id="resume">Resume<svg><use href="#chevron"/></svg></button>
   <button id="restart">Restart race</button><button id="instructions">Controls</button>
+  <button class="flip" data-flip hidden><svg><use href="#flipIcon"/></svg>Flip screen</button>
   <button class="tilt" data-tilt aria-label="Tilt steering" aria-pressed="false" hidden><svg><use href="#tiltIcon"/></svg><span>Tilt off</span></button>
   <button id="soundToggle">Sound on</button><button id="quit">Back to grid</button>
  </section>
@@ -74,5 +78,6 @@
 </section>
 <div id="film" hidden><video id="flyby" playsinline preload="none"></video><button id="skip" class="action">Skip<svg><use href="#chevron"/></svg></button></div>
 <div id="loading"><h2>Twilight Tour</h2><span>Loading track…</span></div>
+</main>
 <script>/* bundle */</script>
 </body></html>

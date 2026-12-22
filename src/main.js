@@ -7,9 +7,12 @@ import {hud,format} from './hud.js'
 import {createEffects} from './effects.js'
 import {Mixer} from './sound.js'
 import {createTilt} from './tilt.js'
+import {createLandscape} from './landscape.js'
 import {path,curveAhead,L,clamp,gap,damp,mix,delta} from './track.js'
 import preview from '../assets/flyby.mp4'
 const $=id=>document.getElementById(id)
+let touch=matchMedia('(pointer:coarse)').matches
+const landscape=createLandscape($('stage'),touch)
 const view=$('game'),sound=new Mixer(),display=hud($('hud'))
 let renderer
 try{renderer=new T.WebGLRenderer({antialias:true,canvas:view,powerPreference:'high-performance'})}
@@ -24,7 +27,7 @@ scene.traverse(m=>{
  m.receiveShadow=true
  m.castShadow=m.geometry.type!=='PlaneGeometry'&&(!m.material.map||m.material.vertexColors===false)
 })
-let race,time=0,mode='menu',previous='',touch=matchMedia('(pointer:coarse)').matches
+let race,time=0,mode='menu',previous=''
 const tiltButtons=document.querySelectorAll('[data-tilt]')
 let statusTimer
 const tilt=createTilt((state,message)=>{
@@ -38,7 +41,7 @@ const tilt=createTilt((state,message)=>{
  $('tiltStatus').hidden=!message
  clearTimeout(statusTimer)
  statusTimer=setTimeout(()=>{$('tiltStatus').hidden=true},3200)
-})
+},window,()=>landscape.rotation)
 function showTiltControls(){
  for(const button of tiltButtons)button.hidden=false
  $('tiltGuide').hidden=false
@@ -67,10 +70,16 @@ function event(name,r){
  if(name==='finish')ending=time
 }
 function resize(){
- let pixels=Math.min(1.65,devicePixelRatio,Math.sqrt(2800000/(innerWidth*innerHeight)))
- renderer.setPixelRatio(pixels*quality);renderer.setSize(innerWidth,innerHeight,false)
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
+ const width=view.clientWidth,height=view.clientHeight
+ if(!width||!height)return
+ let pixels=Math.min(1.65,devicePixelRatio,Math.sqrt(2800000/(width*height)))
+ renderer.setPixelRatio(pixels*quality);renderer.setSize(width,height,false)
+ camera.aspect=width/height;camera.updateProjectionMatrix()
  display.resize()
+ if(mode==='pause'||mode==='help'){
+  display.draw(race,time,touch)
+  render(clamp(race.p.speed/30),pull,quality)
+ }
 }
 function clearInput(){
  held.clear();tapped.clear()
@@ -93,7 +102,7 @@ function fresh(start=false){
  race=new Race(event);fx.reset(race);display.clear()
  yaw=path(-7).yaw;pitch=-.065;roll=pull=shake=0;accumulator=0
  sound.cue(-1)
- if(start){sound.start();sound.cue(0);race.start()}
+ if(start){sound.start();sound.cue(0);race.start();landscape.startRace()}
  show(start?'race':'menu')
 }
 function pause(){
@@ -160,7 +169,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>held.delete(e.code))
 window.addEventListener('blur',()=>{clearInput();pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();pause();sound.suspend(true);movie.pause()}else if(mode==='film')movie.play().catch(skip);else if(mode==='results')sound.suspend(false)})
-window.addEventListener('resize',resize)
+new ResizeObserver(resize).observe($('stage'))
 window.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'&&!touch){touch=true;showTiltControls();if(mode==='race')$('controls').hidden=false}
 })
