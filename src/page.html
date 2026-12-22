@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#051646"><title>Twilight Tour • Turbo Tumble</title>
+<style>/* styles */</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+ <symbol id="mutedIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="enlarge" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+ <symbol id="reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+ <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-.3 4-4 1l-2-2H8l-2 2q-4 3-4-1l1-6q1-5 4-5Z"/><path d="M6 11h4m-2-2v4m8-1h.1m2-2h.1"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="5"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+ <symbol id="chevron" viewBox="0 0 38 32"><path d="M1 1h10l11 15L11 31H1l11-15zm15 0h10l11 15-11 15H16l11-15z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke-width="3.5"/></symbol>
+ <symbol id="flag" viewBox="0 0 36 32"><path d="M5 30 10 3" stroke-width="3"/><g fill="currentColor" stroke="none"><path d="M10 3h6l-1 5H9zm11 0h6l-1 5h-6zm-6 5h5l-1 5h-5zm11 0h6l-1 5h-6zM8 13h6l-1 5H7zm11 0h6l-1 5h-6z"/></g><path stroke-width="1.4" d="M10 3h23l-3 15H7z"/></symbol>
+</defs></svg>
+<canvas id="game" aria-label="Twilight Tour 3D race track"></canvas>
+<div id="shade"></div><canvas id="hud"></canvas>
+<div id="home">
+ <header id="tools">
+  <button id="help" class="icon" aria-label="Controls" title="Controls"><svg><use href="#gamepad"/></svg></button>
+  <button id="volume" class="icon" aria-label="Mute" title="Mute"><svg><use href="#soundIcon"/></svg></button>
+  <button id="fullscreen" class="icon" aria-label="Full screen" title="Full screen"><svg><use href="#enlarge"/></svg></button>
+ </header>
+ <div id="course">
+  <div class="tag"><svg><use href="#flag"/></svg>Single race</div>
+  <h1>Twilight Tour</h1>
+  <div class="meta"><span>3 Laps</span><i></i><span>8 Racers</span><i></i><button id="preview"><svg><use href="#playIcon"/></svg>Track preview</button></div>
+ </div>
+ <button class="action" id="start"><span>Start Race</span><svg><use href="#chevron"/></svg></button>
+</div>
+<button class="icon" id="pause" aria-label="Pause" title="Pause (Esc)" hidden><svg><use href="#pauseIcon"/></svg></button>
+<div id="controls" hidden>
+ <div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div>
+ <div><button data-key="Space">Item</button><button data-key="ShiftLeft">Drift</button><button data-key="ArrowDown">Brake</button><button data-key="ArrowUp">Gas</button></div>
+</div>
+<div id="overlay" hidden>
+ <section id="helpPanel" class="panel" hidden>
+  <button id="closeHelp" class="icon" aria-label="Close controls"><svg><use href="#cross"/></svg></button><h2>Controls</h2>
+  <div class="keys">
+   <span>Accelerate</span><div><kbd>W</kbd> / <kbd>↑</kbd></div>
+   <span>Brake &amp; reverse</span><div><kbd>S</kbd> / <kbd>↓</kbd></div>
+   <span>Steer</span><div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></div>
+   <span>Hop &amp; drift</span><div><kbd>Shift</kbd></div>
+   <span>Chain boost</span><div><kbd>X</kbd></div>
+   <span>Use item</span><div><kbd>Space</kbd></div>
+   <span>Rear view</span><div><kbd>C</kbd></div>
+   <span>Pause</span><div><kbd>Esc</kbd></div>
+  </div>
+  <p>Hold Shift while turning. Release it when the meter turns orange, or tap X up to three times during a slide. Hop three times to shake off TNT.</p>
+  <p id="padGuide">Gamepad · RT for gas, LT to brake, A to drift, X for items and B to chain a boost.</p>
+ </section>
+ <section id="pausePanel" class="panel" hidden>
+  <h2>Paused</h2>
+  <button class="action" id="resume">Resume<svg><use href="#chevron"/></svg></button>
+  <button id="restart">Restart race</button><button id="instructions">Controls</button>
+  <button id="soundToggle">Sound on</button><button id="quit">Back to grid</button>
+ </section>
+</div>
+<section id="results" hidden>
+ <h2>Race results</h2><div id="times"></div><ol id="rankings"></ol>
+ <div class="row"><button id="back">Back to grid</button><button class="action" id="again">Race again<svg><use href="#chevron"/></svg></button></div>
+</section>
+<div id="film" hidden><video id="flyby" playsinline preload="none"></video><button id="skip" class="action">Skip<svg><use href="#chevron"/></svg></button></div>
+<div id="loading"><h2>Twilight Tour</h2><span>Loading track…</span></div>
+<script>/* bundle */</script>
+</body></html>
