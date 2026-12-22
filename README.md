@@ -28,6 +28,8 @@ A single-player adaptation of the three-lap Twilight Tour race in the supplied g
 
 The finished HTML needs no server. For source changes, install dependencies with `npm ci`, then run `npm run build` to regenerate the HTML. `npm start` builds the game and serves the page on the loopback interface at http://127.0.0.1:5197.
 
+Vercel runs `npm run build` and serves the generated `public/` directory. Its `index.html` contains the same self-contained game as the offline copy at the project root.
+
 - `npm test` checks the circuit and race simulation, including three full races.
 - `node checks/look.mjs` exercises the built page in a headless installation of Edge.
 - `node checks/scenes.mjs -1 300 510 896 1300 1900` renders selected views for visual inspection. The test harness is separate from the standalone game.
