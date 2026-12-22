@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Turbo Tumble",
+  "short_name": "Turbo Tumble",
+  "description": "Race seven rivals through Twilight Tour in a three-lap 3D kart race with tilt steering and drift boosts.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#051646",
+  "theme_color": "#051646",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

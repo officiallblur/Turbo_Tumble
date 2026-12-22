@@ -15,6 +15,19 @@ button:active{scale:.95}
 button:focus-visible{outline:3px solid #fff;outline-offset:5px}
 svg{display:block;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.3;height:1em;width:1em}
 #tools{position:absolute;top:4.1%;right:max(3.1%,var(--safe-right));display:flex;gap:max(9px,.85*var(--u))}
+#appTools{position:absolute;top:4.1%;left:max(3.1%,var(--safe-left));display:grid;justify-items:start;gap:9px}
+#appTools button{width:auto;padding:0 .88em;gap:.44em;border-radius:2em;font:normal calc(.44*var(--size)) bangers;letter-spacing:.035em}
+#appTools button svg{height:1.14em;width:1.14em;color:#ffe64b}
+#appTools #update{border-color:#ffe64b;color:#ffe64b}
+#offline{padding:.38em .76em;background:#061837ed;color:#a6ffcc;border-radius:1em;font-size:clamp(12px,1.8cqh,18px)}
+#installPanel{display:grid;justify-items:center;text-align:center;width:min(80cqw,112cqh,550px);gap:2.7cqh;padding:5.5cqh 5cqh}
+#installPanel #closeInstall{position:absolute;top:1.6cqh;right:1.6cqh;--size:clamp(32px,6cqh,48px)}
+#appIcon{width:clamp(46px,14cqh,100px);height:auto;border-radius:23%;box-shadow:0 .16em #031345}
+#installPanel h2{font-size:min(7cqh,9cqw,52px);margin:0}
+#installPanel p{font-size:clamp(14px,3.5cqh,21px);max-width:32em;margin:0;color:white;line-height:1.32}
+#installPanel #saveStatus{font-size:clamp(12px,2.9cqh,17px);color:#a6ffcc}
+#installPanel .action{font-size:min(5cqh,32px)}
+@container (max-width:510px){#appTools{top:calc(4% + 49px)}}
 .icon{--size:clamp(38px,3.75*var(--u),70px);width:var(--size);height:var(--size);font-size:calc(.54*var(--size));background:linear-gradient(#21397de8,#041342ee);border:2px solid #95c8ff;border-radius:50%;box-shadow:inset 0 2px #fff3,0 3px #030d26,0 3px 9px #060b30aa}
 .icon:hover{border-color:white;background-color:#1881ef}
 #help svg{width:1.18em;height:1.18em}
@@ -91,3 +104,4 @@ p{line-height:1.22;font-size:.77em;color:#cce9ff;margin-top:1em}
  #results{padding:5cqw}
 }
 @container (max-height:460px) and (orientation:landscape){.icon{--size:32px}#course{font-size:1.57cqw}#tools{top:3%}}
+@container (max-height:460px) and (min-width:511px){#appTools{top:3%}}

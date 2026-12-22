@@ -8,6 +8,7 @@ import {createEffects} from './effects.js'
 import {Mixer} from './sound.js'
 import {createTilt} from './tilt.js'
 import {createLandscape} from './landscape.js'
+import {setupPwa} from './pwa.js'
 import {path,curveAhead,L,clamp,gap,damp,mix,delta} from './track.js'
 import preview from '../assets/flyby.mp4'
 const $=id=>document.getElementById(id)
@@ -28,6 +29,13 @@ scene.traverse(m=>{
  m.castShadow=m.geometry.type!=='PlaneGeometry'&&(!m.material.map||m.material.vertexColors===false)
 })
 let race,time=0,mode='menu',previous=''
+function closeInstall(){
+ if(mode==='install'){show('menu');$('install').focus()}
+}
+setupPwa(()=>{
+ show('install')
+ $('closeInstall').focus()
+},closeInstall)
 const tiltButtons=document.querySelectorAll('[data-tilt]')
 let statusTimer
 const tilt=createTilt((state,message)=>{
@@ -76,7 +84,7 @@ function resize(){
  renderer.setPixelRatio(pixels*quality);renderer.setSize(width,height,false)
  camera.aspect=width/height;camera.updateProjectionMatrix()
  display.resize()
- if(mode==='pause'||mode==='help'){
+ if(mode==='pause'||mode==='help'||mode==='install'){
   display.draw(race,time,touch)
   render(clamp(race.p.speed/30),pull,quality)
  }
@@ -89,7 +97,8 @@ function show(next){
  mode=next
  $('home').hidden=next!=='menu'
  $('film').hidden=next!=='film'
- $('overlay').hidden=!['help','pause'].includes(next)
+ $('overlay').hidden=!['help','pause','install'].includes(next)
+ $('installPanel').hidden=next!=='install'
  $('pausePanel').hidden=next!=='pause'
  $('helpPanel').hidden=next!=='help'
  $('results').hidden=next!=='results'
@@ -129,7 +138,12 @@ $('quit').onclick=$('back').onclick=()=>fresh()
 $('pause').onclick=pause;$('resume').onclick=resume
 $('help').onclick=$('instructions').onclick=help;$('closeHelp').onclick=closeHelp
 $('volume').onclick=$('soundToggle').onclick=mute
-$('overlay').onclick=e=>{if(e.target===$('overlay'))mode==='help'?closeHelp():resume()}
+$('overlay').onclick=e=>{
+ if(e.target!==$('overlay'))return
+ if(mode==='install')closeInstall()
+ else if(mode==='help')closeHelp()
+ else resume()
+}
 $('fullscreen').hidden=!document.fullscreenEnabled
 $('fullscreen').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}
@@ -144,6 +158,7 @@ $('preview').onclick=()=>{
 }
 $('skip').onclick=movie.onended=skip
 function action(code){
+ if(mode==='install'){if(code==='Escape')closeInstall();return}
  if(mode==='film'){if(['Escape','Enter','Space'].includes(code))skip();return}
  if(code==='KeyM'){mute();return}
  if(code==='Escape'||code==='KeyP'){
@@ -270,7 +285,7 @@ function frame(now){
  else slowFrames=Math.max(0,slowFrames-1)
  if(slowFrames===5&&quality>.57){qualityLevel(.55);slowFrames=0}
  elapsedDraw+=dt
- if(!['help','pause'].includes(mode))time+=dt
+ if(!['help','pause','install'].includes(mode))time+=dt
  accumulator+=dt
  if(accumulator<step)return
  let keys=inputs()
@@ -280,7 +295,7 @@ function frame(now){
   accumulator-=step
  }
  sound.update(race)
- if(mode==='pause'||mode==='help')return
+ if(mode==='pause'||mode==='help'||mode==='install')return
  if(mode==='race'&&race.state==='finished'||mode==='results')scores()
  pose(Math.min(.12,elapsedDraw),keys)
  elapsedDraw=0

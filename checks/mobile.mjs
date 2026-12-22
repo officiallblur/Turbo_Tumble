@@ -1,10 +1,12 @@
 import {chromium} from 'playwright-core'
-import {pathToFileURL} from 'node:url'
-import {resolve} from 'node:path'
+import {createServer} from 'node:http'
+import {serveGame} from '../server.mjs'
 import assert from 'node:assert/strict'
 
 const browser = await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader']})
+const server = createServer(serveGame)
 try {
+  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve))
   const page = await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -28,7 +30,7 @@ try {
   },[beta,gamma])
   const home = page.locator('#tools [data-tilt]')
   const snap = name => page.screenshot({path:'checks/'+name+'.png'})
-  await page.goto(pathToFileURL(resolve('public/index.html')).href)
+  await page.goto('http://127.0.0.1:' + server.address().port)
   await home.waitFor({state:'visible'})
   assert.deepEqual(await page.evaluate(()=>window.lockRequests),[{direction:'landscape',fullscreen:false}])
   assert.equal(await page.evaluate(() => window.requested),0)
@@ -115,5 +117,6 @@ try {
   console.log('Touch controls, permissions, tilt, recenter, sideways play, flip and native landscape passed.')
   await page.goto('about:blank')
 } finally {
+  server.close()
   await browser.close()
 }
